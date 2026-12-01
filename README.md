@@ -132,7 +132,7 @@ Province boundaries: OpenStreetMap contributors, ODbL (https://www.openstreetmap
 If you use this code or data, please cite the paper and the repository:
 
 ```bibtex
-@article{hatay2026,
+@article{xxxx2026,
   author  = {xxxxx, xxxx},
   title   = {Scale Mismatch in Forest Governance: Spatial Clustering of Provincial Road Investment in Türkiye (2017–2024)},
   journal = {xxxxxxxx},
