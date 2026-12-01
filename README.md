@@ -2,7 +2,7 @@
 
 Replication code for:
 
-> xxxx, x. x. (2026). **Scale Mismatch in Forest Governance: Spatial Clustering of Provincial Road Investment in Türkiye (2017–2024)** *xxxxxxxx*.
+> xxxx, x. x. (2026). **Scale Mismatch in Forest Governance: Spatial Clustering of Provincial Road Investment in Türkiye (2017-2024)** *xxxxxxxx*.
 > version DOI: https://doi.org/10.5281/zenodo.23744811
 > all version DOI: https://doi.org/10.5281/zenodo.22288997
 
