@@ -2,7 +2,7 @@
 
 Replication code for:
 
-> xxxx, x. x. (2026). **Scale Mismatch in Forest Governance: Spatial Clustering of Provincial Road Investment in Türkiye (2017-2024)** *xxxxxxxx*.
+> xxxx, x. x. (2026). **Spatial clustering of forest road construction across Türkiye’s provinces: implications for corridor-scale road network planning** *xxxxxxxx*.
 > version DOI: https://doi.org/10.5281/zenodo.23744811
 > all version DOI: https://doi.org/10.5281/zenodo.22288997
 
@@ -134,7 +134,7 @@ If you use this code or data, please cite the paper and the repository:
 ```bibtex
 @article{xxxx2026,
   author  = {xxxxx, xxxx},
-  title   = {Scale Mismatch in Forest Governance: Spatial Clustering of Provincial Road Investment in Türkiye (2017–2024)},
+  title   = {Spatial clustering of forest road construction across Türkiye’s provinces: implications for corridor-scale road network planning},
   journal = {xxxxxxxx},
   year    = {2026},
   doi     = {)}
