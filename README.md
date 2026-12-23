@@ -64,7 +64,7 @@ forest-road-slm-turkiye/
 | Afforestation_ha | Afforestation activity | ha |
 | ... | (see manuscript Table 1) | — |
 
-`data/turkiye_il.*` — Province boundary shapefile. Source: OpenStreetMap contributors (ODbL). Projected to EPSG:5637 for spatial analysis.
+`data/turkiye_il.*` — Province boundary shapefile. Source: OpenStreetMap contributors (ODbL). Stored in WGS84 (EPSG:4326); projected to UTM Zone 36N (EPSG:32636) for metric (KNN) distance calculations.
 
 ---
 
@@ -115,7 +115,7 @@ All outputs are saved to `output/` as `.csv` and `.txt` files. Runtime: approxim
 
 ## Spatial Setup
 
-The Queen-contiguity spatial weights matrix is constructed from `turkiye_il.shp` using `libpysal.weights.Queen`. Row-standardization is applied before all spatial regression steps. The projected CRS used for planar distance calculations is EPSG:5637 (Turkish National Grid).
+The Queen-contiguity spatial weights matrix is constructed from `turkiye_il.shp` using `libpysal.weights.Queen`. Row-standardization is applied before all spatial regression steps. The projected CRS used for metric (KNN) distance calculations is EPSG:32636 (UTM Zone 36N, WGS84).
 
 ---
 
