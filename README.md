@@ -28,7 +28,7 @@ forest-road-slm-turkiye/
 │   └── turkiye_il.*         # Province boundary shapefile (OpenStreetMap contributors, ODbL)
 ├── 01_main_slm.py             # ESDA, LISA, LM tests, SLM estimation, MC impacts
 ├── 03_vif_standardized.py     # VIF table and standardized beta-weights
-├── 04_panel_resm.py           # Panel FE-SLM, RE-SLM, Hausman test (df=6)
+├── 04_panel_resm.py           # Panel FE-SLM, RE-SLM, Hausman test (df=11)
 ├── 05_regime_interaction.py   # LISA cluster maps, regime interaction LR test
 ├── 06_robustness.py           # Alternative weights matrices, terrain robustness
 ├── 06b_knn_sensitivity.py     # KNN degree vs UTM projected sensitivity
