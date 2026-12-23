@@ -16,7 +16,7 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 _HERE    = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.normpath(os.path.join(_HERE, "..", "data"))
+DATA_DIR = os.path.join(_HERE, "data")
 DATA_XLS = os.path.join(DATA_DIR, "veri.xlsx")
 OUT_DIR  = os.path.join(_HERE, "output")
 os.makedirs(OUT_DIR, exist_ok=True)

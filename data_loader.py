@@ -21,7 +21,7 @@ from libpysal.weights import WSP
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
 _HERE    = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.normpath(os.path.join(_HERE, "..", "data"))   # Scientific Reports/data/
+DATA_DIR = os.path.join(_HERE, "data")   # data/ sits next to the scripts
 DATA_XLS = os.path.join(DATA_DIR, "veri.xlsx")
 DATA_SWM = os.path.join(DATA_DIR, "iliski.swm")
 
