@@ -14,7 +14,7 @@ Specifications:
        3. KNN k=5
        4. KNN k=8
   B) Terrain control:
-       6. Queen + log1p(Mean_Slope_deg)  [from SRTM zonal stats]
+       6. Queen + log1p(Mean_Slope_deg)  [from FABDEM v1.1 zonal stats]
 
 For each spec:
   - rho, p(rho), Pseudo R², AIC, BIC
@@ -131,7 +131,7 @@ XCOLS_slope = X_COLS + ["Slope_log"]
 specs = [
     ("Queen (baseline)",  w_queen, X,       X_COLS),
     ("Rook contiguity",   w_rook,  X,       X_COLS),
-    ("KNN k=5",           w_knn5,  X,       X_COLS)
+    ("KNN k=5",           w_knn5,  X,       X_COLS),
     ("KNN k=8",           w_knn8,  X,       X_COLS),
     ("Queen + Slope",     w_queen, X_slope, XCOLS_slope),
 ]
@@ -217,7 +217,7 @@ lines += [
     "  rho: spatial autoregressive parameter (*** p<0.001, ** p<0.01, * p<0.05)",
     "  ForestRegen = ForestRegen_haha_log; WoodExtraction = WoodExtraction_kmha_log;",
     "  RoadRepair = RoadRepair_kmha_log",
-    "  Slope = log1p(Mean_Slope_deg) from SRTM zonal statistics",
+    "  Slope = log1p(Mean_Slope_deg) from FABDEM v1.1 zonal statistics",
     "  Resid Moran's I: spatial autocorrelation in residuals (999 permutations, seed=42)",
     "  All weights row-standardised",
     "",

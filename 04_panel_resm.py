@@ -161,39 +161,30 @@ re_df.to_csv(os.path.join(OUT_DIR, "04_panel_re_coefficients.csv"), index=False,
 print(f"  RE rho = {rho_re:.5f}")
 
 # ── Hausman test ──────────────────────────────────────────────────────────────
-# H0: RE is consistent (unit effects uncorrelated with X)
-# Use spreg's built-in panel_Hausman if available
+# H0: RE is consistent (unit effects uncorrelated with X).
+# The FE model has no constant; the RE model lists CONSTANT first, so the X
+# coefficients are aligned explicitly (FE 0..k-1 vs RE 1..k). Psi = V_FE - V_RE
+# is not positive definite in finite samples (three negative eigenvalues), so
+# H = d' Psi^+ d uses the Moore-Penrose pseudo-inverse and df = rank(Psi).
+# The statistic restricted to the positive eigen-directions is printed as well.
 hausman_stat = hausman_p = None
 try:
-    from spreg.panel_utils import panel_Hausman
-    # panel_Hausman(fe_model, re_model) — spreg internal function
-    ht = panel_Hausman(fe_model, re_model)
-    hausman_stat = ht.test_value
-    hausman_p    = ht.p_value
-    print(f"  Hausman test stat = {hausman_stat:.4f}  p = {hausman_p:.4f}")
+    k = len(X_COLS)
+    d_hat = np.asarray(fe_betas).ravel()[:k] - np.asarray(re_betas).ravel()[1:k + 1]
+    Psi   = fe_model.vm[:k, :k] - re_model.vm[1:k + 1, 1:k + 1]
+    H_stat = float(d_hat @ np.linalg.pinv(Psi) @ d_hat)
+    H_df   = int(np.linalg.matrix_rank(Psi))
+    H_p    = scipy.stats.chi2.sf(H_stat, H_df)
+    hausman_stat, hausman_p = H_stat, H_p
+    lam, Q = np.linalg.eigh((Psi + Psi.T) / 2)
+    pos    = lam > 1e-12 * np.abs(lam).max()
+    H_pos  = float(np.sum((Q.T @ d_hat)[pos] ** 2 / lam[pos]))
+    print(f"  Hausman (pseudo-inverse): H={H_stat:.4f}  df={H_df}  p={H_p:.2e}  "
+          f"negative eigenvalues of Psi: {int((lam < 0).sum())}")
+    print(f"  Hausman (positive directions only): H={H_pos:.4f}  df={int(pos.sum())}  "
+          f"p={scipy.stats.chi2.sf(H_pos, int(pos.sum())):.2e}")
 except Exception as e:
-    # Manual Hausman: based on FE vs RE X coefficients (exclude intercept/rho)
-    try:
-        k = len(X_COLS)
-        # FE betas for X (rows 0..k-1 if no intercept, or 1..k if intercept)
-        fe_x_betas = fe_betas[:k]
-        re_x_betas = re_betas[:k]
-        fe_x_var   = np.diag(fe_model.vm)[:k]
-        re_x_var   = np.diag(re_model.vm)[:k]
-        diff       = fe_x_betas - re_x_betas
-        diff_var   = fe_x_var - re_x_var
-        # Only use vars where diff_var > 0
-        mask = diff_var > 0
-        if mask.sum() > 0:
-            H_stat = float(diff[mask] @ np.diag(1.0/diff_var[mask]) @ diff[mask])
-            H_df   = int(mask.sum())
-            H_p    = scipy.stats.chi2.sf(H_stat, H_df)
-            hausman_stat, hausman_p = H_stat, H_p
-            print(f"  Manual Hausman: stat={H_stat:.4f}  df={H_df}  p={H_p:.4f}")
-        else:
-            print(f"  Hausman test skipped: non-positive diff variance (RE more efficient than FE)")
-    except Exception as e2:
-        print(f"  Hausman test error: {e2}")
+    print(f"  Hausman test error: {e}")
 
 # ── Cross-sectional reference ─────────────────────────────────────────────────
 rho_cs = 0.44381
