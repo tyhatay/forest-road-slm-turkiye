@@ -3,7 +3,6 @@
 Replication code for:
 
 > xxxx, x. x. (2026). **Spatial clustering of forest road construction across Türkiye’s provinces: implications for corridor-scale road network planning** *xxxxxxxx*.
-> version DOI: https://doi.org/10.5281/zenodo.23744811
 > all version DOI: https://doi.org/10.5281/zenodo.22288997
 
 ---
@@ -66,6 +65,8 @@ forest-road-slm-turkiye/
 
 `data/turkiye_il.*` — Province boundary shapefile. Source: OpenStreetMap contributors (ODbL). Stored in WGS84 (EPSG:4326); projected to UTM Zone 36N (EPSG:32636) for metric (KNN) distance calculations.
 
+`data/terrain/MEAN_SLOPE_BY_PROVINCE.csv`: province-level slope statistics read by the terrain control in `06_robustness.py`. This file is not distributed with the repository because it is derived from FABDEM v1.1 (Hawker et al. 2022, CC BY-NC 4.0). To recreate it, compute slope in degrees from FABDEM v1.1, take zonal statistics over the province polygons in `data/turkiye_il.*` (zone field `UAVTKOD`, which equals `PROV_ID` in `veri.xlsx`), and save one row per province with the columns `UAVTKOD` and `Mean_Slope_deg` (the columns `Min_Slope_deg`, `Max_Slope_deg`, `Std_Slope_deg`, `Median_Slope_deg` and `P90_Slope_deg` are optional). Without this file `06_robustness.py` stops with a `FileNotFoundError` before writing any output; all other scripts run from the files in `data/`.
+
 ---
 
 ## Requirements
@@ -86,7 +87,8 @@ Core dependencies: `geopandas`, `spreg`, `libpysal`, `esda`, `matplotlib`, `pand
 |---|---|
 | v1.0.0 | Initial submission |
 | v1.0.1 | Revision 2: ADI formula corrected (trace formula); Panel RE ρ corrected (time-major stacking); KNN weights reprojected to UTM Zone 36N (EPSG:32636); Table S2 expanded to 11 predictors |
-| v1.0.2 | Revision 3 (current): New scripts 06b, 08–12 added; `07_sdm_lr_test.py` extended with SDM MC impact decomposition; `statsmodels` added to requirements for BH-FDR correction (`12_fdr_lisa.py`) and Breusch-Pagan test (`01_main_slm.py`) |
+| v1.0.2 | Revision 3: New scripts 06b, 08–12 added; `07_sdm_lr_test.py` extended with SDM MC impact decomposition; `statsmodels` added to requirements for BH-FDR correction (`12_fdr_lisa.py`) and Breusch-Pagan test (`01_main_slm.py`) |
+| v1.0.3 | Current: LISA quadrant labels corrected for `geoda_quads=True` in `11_yearly_lisa.py` and `12_fdr_lisa.py` (LL and LH were swapped in v1.0.2); Hausman test in `04_panel_resm.py` now aligns the FE and RE coefficients and uses the pseudo-inverse of the covariance difference (H = 71.22, df = 11, as in the paper); data path fixed in `data_loader.py` and `08_variance_decomp.py` so that the scripts find `data/` in a fresh clone; terrain input of `06_robustness.py` documented (see Data); README corrections (EPSG:32636); MIT license file added |
 
 ---
 
